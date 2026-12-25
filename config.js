@@ -13,7 +13,7 @@
  * 注意：
  *   - 字段值可以内联 HTML（<strong> <a> <em> …），会原样插入，请自己保证写法正确；
  *   - 可选字段直接省略（或注释掉），对应行/块自动不渲染；
- *   - research / teaching / talks 的 items 为空数组时，整个栏目连同导航入口一起隐藏；
+ *   - research / projects / teaching / talks 的 items 为空数组时，整个栏目连同导航入口一起隐藏；
  *   - bibtex 建议用反引号书写（内容里不能出现 ` 和 ${）；
  *   - nav 数组决定栏目与导航的顺序。
  * ========================================================= */
@@ -30,8 +30,8 @@ window.SITE_CONFIG = {
   /* ---------- 导航栏左侧品牌名 ---------- */
   brand: { en: "Academic homepage of Yazhou Zhang", zh: "张亚州的学术主页" },
 
-  /* ---------- 栏目顺序（可用 id：bio / research；可选 teaching / talks） ---------- */
-  nav: ["bio", "research"],
+  /* ---------- 栏目顺序（可用 id：bio / research / projects；可选 teaching / talks） ---------- */
+  nav: ["bio", "research", "projects"],
 
   /* ---------- Bio 简介 ---------- */
   bio: {
@@ -533,6 +533,76 @@ window.SITE_CONFIG = {
   month     = {04},
   doi       = {10.1016/j.ascom.2022.100578}
 }`,
+      },
+    ],
+  },
+
+  /* ---------- Projects 开源项目（个人 GitHub 项目介绍） ---------- */
+  projects: {
+    title: { en: "Projects", zh: "项目" },
+    items: [
+      {
+        title: "Phametron",
+        link: "https://github.com/zhangyazhou416/phametron",
+        desc: {
+          en: "A C++17 pulsar timing engine for residual computation and timing-model fitting, regression-tested against TEMPO2. It supports TEMPO2-compatible .par/.tim input, 13 binary models, and a trace mode that follows a single TOA through every correction stage.",
+          zh: "C++17 脉冲星计时引擎，用于计算计时残差与拟合计时模型，回归测试与 TEMPO2 对齐。支持 TEMPO2 兼容的 .par/.tim 输入、13 种双星模型，以及追踪单个 TOA 各修正阶段的 --trace 模式。",
+        },
+        tags: ["C++17", "Pulsar timing", "TEMPO2"],
+      },
+      {
+        title: "Phasotron",
+        link: "https://github.com/zhangyazhou416/phasotron",
+        desc: {
+          en: "A C++17 DSP engine that turns search-mode observations into PSRFITS folded archives — a lighter rewrite of the DSPSR pipeline, with a declarative processing flow, deterministic multithreading and bit-level validation against DSPSR.",
+          zh: "C++17 数字信号处理引擎，将搜索模式观测数据折叠为 PSRFITS 档案，是 DSPSR 流水线的轻量重写；具备声明式处理流程、确定性多线程，并与 DSPSR 做了逐比特数值验证。",
+        },
+        tags: ["C++17", "DSP", "PSRFITS", "DSPSR"],
+      },
+      {
+        title: "Phasar",
+        link: "https://github.com/zhangyazhou416/phasar",
+        desc: {
+          en: "A C++17 folded pulsar archive processing library and unified CLI toolkit inspired by PSRCHIVE, featuring a contiguous 4D profile tensor, PSRFITS I/O, plotting and PSRCHIVE-validated operations.",
+          zh: "C++17 折叠脉冲星档案处理库与统一命令行工具集，设计上参考 PSRCHIVE；提供紧凑的 4D 轮廓张量、PSRFITS 读写、绘图以及与 PSRCHIVE 对齐的操作。",
+        },
+        tags: ["C++17", "PSRFITS", "PSRCHIVE"],
+      },
+      {
+        title: "psrmcp",
+        link: "https://github.com/zhangyazhou416/psrmcp",
+        desc: {
+          en: "An MCP server wrapping dspsr, PSRCHIVE, tempo2, psrcat and PINT for LLM agents — task-oriented tools, structured results and full provenance, covering everything from folding and RFI cleaning to timing fits.",
+          zh: "面向 LLM Agent 的 MCP 服务器，封装 dspsr、PSRCHIVE、tempo2、psrcat 与 PINT，提供任务级工具、结构化结果和完整溯源，覆盖折叠、RFI 消除到计时拟合的全流程。",
+        },
+        tags: ["Python", "MCP", "Pulsar", "LLM"],
+      },
+      {
+        title: "Eury",
+        link: "https://github.com/zhangyazhou416/eury",
+        desc: {
+          en: "A Python package for frequency-resolved integrated pulse profiles based on frequency-dependent template profiles (“portraits”), aiming to measure TOAs and DMs simultaneously for wideband pulsar timing.",
+          zh: "Python 包，基于频率依赖的模板轮廓（“portraits”）构建频率分辨的积分脉冲轮廓，目标是在宽频带脉冲星计时中同时测量 TOA 与 DM。",
+        },
+        tags: ["Python", "Pulsar timing", "Wideband"],
+      },
+      {
+        title: "JuXue (剧学)",
+        link: "https://github.com/zhangyazhou416/juxue",
+        desc: {
+          en: "A cross-platform local video player for learning English from American TV shows: sentence-level listening, click-to-look-up dictionary, vocabulary notebook and speech-shadowing practice.",
+          zh: "跨平台本地英语学习视频播放器：支持美剧逐句精听、点词查询、生词本与跟读练习（Windows / macOS / Linux）。",
+        },
+        tags: ["C++17", "Qt", "Desktop"],
+      },
+      {
+        title: "CoachPal (练伴)",
+        link: "https://github.com/zhangyazhou416/coachpal",
+        desc: {
+          en: "An AI fitness coach app for HarmonyOS: voice/chat-based training and diet logging, calorie and macro tracking, and personalized workout plans.",
+          zh: "HarmonyOS 上的 AI 健身教练应用：通过语音/对话记录训练与饮食，追踪热量与营养素，并生成个性化训练计划。",
+        },
+        tags: ["HarmonyOS", "ArkTS", "AI"],
       },
     ],
   },

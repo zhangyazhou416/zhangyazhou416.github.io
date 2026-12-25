@@ -592,6 +592,63 @@ html[data-theme="dark"] .icon-moon { display: none; }
   margin-top: 10px;            /* 原站 .btn-links { padding-top:10px } */
 }
 
+/* ---------- Projects 项目卡片 ---------- */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-top: 2.1rem;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: .3rem;
+  background: var(--bg);
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.project-card:hover {
+  border-color: var(--primary);
+  box-shadow: 0 .125rem .5rem rgba(0, 0, 0, .08);
+}
+:root[data-theme="dark"] .project-card:hover {
+  box-shadow: 0 .125rem .5rem rgba(0, 0, 0, .35);
+}
+
+.project-title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin: 0;
+}
+.project-title a { color: var(--title-link); }
+.project-title a:hover { color: var(--primary); }
+
+.project-desc {
+  flex: 1;
+  margin: .35rem 0 0;
+  font-size: .8rem;
+  color: var(--text);
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem;
+  margin-top: .75rem;
+}
+.project-tag {
+  display: inline-block;
+  padding: 1px .4rem;
+  font-size: .67rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: .2rem;
+}
+
 /* ---------- 页脚（原站页脚只有一行 .67rem 小字） ---------- */
 .footer {
   background: none;
@@ -709,6 +766,8 @@ html[data-theme="dark"] .icon-moon { display: none; }
 
   .pub-thumb img,
   .teach-card-img { max-width: 150px; }
+
+  .project-grid { grid-template-columns: 1fr; }
 }
 
 /* ---------- 内容配置化的兜底样式 ---------- */

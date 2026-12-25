@@ -207,6 +207,29 @@
     return html;
   }
 
+  /* ---------- Projects 项目卡片 ---------- */
+  function renderProjectCard(item) {
+    if (!item || item.title == null) {
+      console.warn("[render] 跳过一个缺少 title 的 projects 条目：", item);
+      return "";
+    }
+    let html = '<article class="project-card">';
+    html += '<h3 class="project-title">';
+    const title = spans(item.title);
+    html += item.link != null
+      ? `<a href="${esc(item.link)}" target="_blank" rel="noopener">${title}</a>`
+      : title;
+    html += "</h3>";
+    if (item.desc) html += `<p class="project-desc">${spans(item.desc)}</p>`;
+    if (item.tags && item.tags.length) {
+      html += '<div class="project-tags">' +
+        item.tags.map((t) => `<span class="project-tag">${spans(t)}</span>`).join("") +
+        "</div>";
+    }
+    html += "</article>";
+    return html;
+  }
+
   /* ---------- Research / Talks 共用的条目渲染 ---------- */
   const pendingBibs = [];
 
@@ -272,7 +295,7 @@
   }
 
   /* ---------- 栏目计算与外壳 ---------- */
-  const SECTION_IDS = ["bio", "teaching", "research", "talks"];
+  const SECTION_IDS = ["bio", "teaching", "research", "talks", "projects"];
 
   function hasItems(sec) {
     return !!sec && Array.isArray(sec.items) && sec.items.length > 0;
@@ -313,6 +336,16 @@
           `<section id="talks" class="section"><div class="container">` +
           `<h1 class="section-title">${spans(cfg.talks.title)}</h1>` +
           `<div class="pub-list">${cfg.talks.items.map(renderPub).join("")}</div>` +
+          `</div></section>`,
+      };
+    }
+    if (hasItems(cfg.projects)) {
+      content.projects = {
+        label: cfg.projects.title,
+        html:
+          `<section id="projects" class="section"><div class="container">` +
+          `<h1 class="section-title">${spans(cfg.projects.title)}</h1>` +
+          `<div class="project-grid">${cfg.projects.items.map(renderProjectCard).join("")}</div>` +
           `</div></section>`,
       };
     }

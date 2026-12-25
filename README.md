@@ -42,6 +42,7 @@ python3 -m http.server 8000
 | 简介、新闻、Email | `bio` 里 `intro` / `callout` / `update` / `newsGroups` / `email` 各字段，不需要的整段删掉即可 |
 | 教育 / 兴趣 / News 折叠面板 | `bio.accordions` 数组，可增删整块 |
 | 论文 | 在 `research.items` 数组里加一个对象：标题、venue、摘要、作者、链接、BibTeX |
+| 项目 | 在 `projects.items` 数组里加一个对象：`title`、`link`、`desc`（双语介绍）、`tags`（技术标签） |
 | 教学 / 报告 | `teaching.items` / `talks.items` 数组 |
 | 主题色 | `assets/css/style.css` 顶部的 `--primary`（浅色默认 `#1111aa`，与原站一致；深色下自动提亮为 `#8b93ff`） |
 | 深色配色 | `style.css` 中 `:root[data-theme="dark"]` 一块 |
