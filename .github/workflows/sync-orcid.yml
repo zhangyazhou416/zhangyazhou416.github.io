@@ -1,0 +1,39 @@
+name: Sync publications from ORCID
+
+on:
+  schedule:
+    # 每三个月的 1 日同步一次（1/4/7/10 月，北京时间 11:37）
+    - cron: "37 3 1 */3 *"
+  workflow_dispatch: # 也可以在 GitHub Actions 页面手动触发
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Sync papers from ORCID
+        run: node tools/sync-orcid.js --merge
+
+      - name: Commit and push if changed
+        run: |
+          if git diff --quiet -- config.js; then
+            echo "No new publications — nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add config.js
+          git commit -m "[chore] 从 ORCID 同步论文"
+          git push
