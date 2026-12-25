@@ -1,6 +1,6 @@
-# 学术主页模板
+# 张亚州的学术主页
 
-模仿 [Yuanming Hu 的学术主页](https://yuanming.taichi.graphics/)（Wowchemy Academic 主题风格）编写的**纯静态模板**：只有 HTML + CSS + 原生 JS，无框架、无构建步骤，直接丢进 GitHub Pages 就能用。
+模仿 [Yuanming Hu 的学术主页](https://yuanming.taichi.graphics/)（Wowchemy Academic 主题风格）编写的**纯静态**个人主页：只有 HTML + CSS + 原生 JS，无框架、无构建步骤，直接丢进 GitHub Pages 就能用。
 
 内置 **深色模式** 与 **中英双语切换**。全部内容集中在 `config.js`，日常更新**不需要改 HTML**。
 
@@ -25,14 +25,14 @@ python3 -m http.server 8000
 │   ├── fonts/              # 本地字体 woff2（tools/fetch-fonts.sh 下载，OFL 许可）
 │   ├── js/render.js        # 读取 config.js，把内容渲染成页面
 │   ├── js/main.js          # 移动端菜单 / 滚动高亮 / Cite 弹窗 / 深色模式 / 中英切换
-│   └── img/                # 头像、论文缩略图、favicon（当前全是 SVG 占位图）
+│   └── img/                # 头像（zhangyazhou.jpeg，已压缩）、favicon
 ├── tools/                  # 辅助脚本：sync-orcid.js / fetch-fonts.sh
 └── README.md
 ```
 
-## 如何改成你自己的
+## 内容维护
 
-**打开 `config.js`，把占位内容换成你的信息即可**，每个字段都有注释说明：
+**日常更新只需编辑 `config.js`**，每个字段都有注释说明；教学 `teaching`、报告 `talks` 为可选栏目，配置了 `items` 才会显示：
 
 | 内容 | 怎么改 |
 | --- | --- |
@@ -135,5 +135,5 @@ ORCID 没有的字段（摘要、缩略图、PDF/代码链接）需要合并后�
 
 ## 说明
 
-- 页面布局模仿自 Yuanming Hu 的主页（Wowchemy 主题观感），页脚已附来源致谢；仅供个人主页参考使用。
-- 所有示例论文、课程均为占位内容，发布前记得在 `config.js` 里替换。
+- 页面布局模仿自 Yuanming Hu 的主页（Wowchemy 主题观感）；仅供个人主页参考使用。
+- 当前内容（简介、教育经历、研究兴趣、论文列表）已替换为个人信息；论文列表可通过 `tools/sync-orcid.js` 从 ORCID 同步更新。

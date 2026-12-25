@@ -269,5 +269,5 @@ function workToEntry(work, detail, usedKeys) {
   const merged = src.slice(0, lineEnd + 1) + entries.join("\n") + "\n" + src.slice(lineEnd + 1);
   fs.writeFileSync(CONFIG, merged, "utf8");
   console.log(`✓ 已插入 ${entries.length} 条到 research.items 顶部（原文件备份为 config.js.bak）`);
-  console.log("  提示：模板自带的示例论文（Example 字样）记得手动删除；摘要/缩略图/PDF 链接可按需补齐。");
+  console.log("  提示：新论文已插入顶部；摘要/缩略图/PDF 链接可按需补齐。");
 })().catch((e) => fail(e.message));

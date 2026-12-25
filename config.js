@@ -13,7 +13,7 @@
  * 注意：
  *   - 字段值可以内联 HTML（<strong> <a> <em> …），会原样插入，请自己保证写法正确；
  *   - 可选字段直接省略（或注释掉），对应行/块自动不渲染；
- *   - teaching / research / talks 的 items 为空数组时，整个栏目连同导航入口一起隐藏；
+ *   - research / teaching / talks 的 items 为空数组时，整个栏目连同导航入口一起隐藏；
  *   - bibtex 建议用反引号书写（内容里不能出现 ` 和 ${）；
  *   - nav 数组决定栏目与导航的顺序。
  * ========================================================= */
@@ -30,8 +30,8 @@ window.SITE_CONFIG = {
   /* ---------- 导航栏左侧品牌名 ---------- */
   brand: { en: "Academic homepage of Yazhou Zhang", zh: "张亚州的学术主页" },
 
-  /* ---------- 栏目顺序（可用 id：bio / teaching / research / talks） ---------- */
-  nav: ["bio", "teaching", "research", "talks"],
+  /* ---------- 栏目顺序（可用 id：bio / research；可选 teaching / talks） ---------- */
+  nav: ["bio", "research"],
 
   /* ---------- Bio 简介 ---------- */
   bio: {
@@ -52,12 +52,12 @@ window.SITE_CONFIG = {
     //   zhihu / bilibili / github / gitlab / gitee / orcid / email / homepage / scholar
     // 不需要的整行删掉，href 换成你自己的主页链接
     social: [
-      { icon: "zhihu",    href: "https://www.zhihu.com/people/zhangyazhou416", title: "知乎" },  // TODO: 换成知乎个人主页
-      { icon: "bilibili", href: "https://space.bilibili.com/99076000", title: "哔哩哔哩" },     // TODO: 换成 B 站个人主页
+      { icon: "zhihu",    href: "https://www.zhihu.com/people/zhangyazhou416", title: "知乎" },
+      { icon: "bilibili", href: "https://space.bilibili.com/99076000", title: "哔哩哔哩" },
       { icon: "github",   href: "https://github.com/zhangyazhou416", title: "GitHub" },
-      { icon: "gitlab",   href: "https://gitlab.com/zhangyazhou416", title: "GitLab" },      // TODO: 换成 GitLab 个人主页
-      { icon: "gitee",    href: "https://gitee.com/zhangyazhou416", title: "Gitee" },       // TODO: 换成 Gitee 个人主页
-      { icon: "orcid",    href: "https://orcid.org/0000-0001-6046-2950", title: "ORCID" },  // TODO: 换成你的 ORCID 主页（https://orcid.org/xxxx-xxxx-xxxx-xxxx）
+      { icon: "gitlab",   href: "https://gitlab.com/zhangyazhou416", title: "GitLab" },
+      { icon: "gitee",    href: "https://gitee.com/zhangyazhou416", title: "Gitee" },
+      { icon: "orcid",    href: "https://orcid.org/0000-0001-6046-2950", title: "ORCID" },
     ],
 
     // 开头自我介绍段落（可多段）
@@ -75,39 +75,6 @@ window.SITE_CONFIG = {
         zh: "新一代射电望远镜的数据量正快速增长。我希望通过更好的算法与系统工程，让海量观测数据高效、可靠地转化为脉冲星计时等科学研究可用的成果。",
       },
     ],
-
-    // 高亮提示框（招聘等公告）；不需要就删掉或注释掉整个字段
-    // callout: {
-    //   en: "<strong>We are hiring!</strong> <em>This callout is for announcements such as recruiting: replace or delete it if not needed.</em>",
-    //   zh: "<strong>诚聘英才！</strong> <em>这个高亮提示框可用于招聘等公告，不需要时请替换或删除。</em>",
-    // },
-
-    // 「Update」里程碑段落（自动带前置分隔线），可省略
-    update: {
-      en: "<strong>Update 2026.09:</strong> This is an example “Update” paragraph — use it for milestones such as thesis defense, awards, or big releases.",
-      zh: "<strong>2026.09 更新：</strong>这是一个「更新」示例段落 —— 可用于记录答辩、获奖、重要发布等里程碑。",
-    },
-
-    // // 动态分组（项目动态 / 社区动态…组数不限，共用一条前置分隔线）
-    // newsGroups: [
-    //   {
-    //     heading: { en: "<strong>Project news</strong>:", zh: "<strong>项目动态</strong>：" },
-    //     items: [
-    //       {
-    //         en: "(Sept 2026) Example news item with a <a href=\"#\">link</a>.",
-    //         zh: "（2026 年 9 月）带<a href=\"#\">链接</a>的示例动态。",
-    //       },
-    //       { en: "(Jun 2026) Another example news item.", zh: "（2026 年 6 月）另一条示例动态。" },
-    //     ],
-    //   },
-    //   {
-    //     heading: { en: "<strong>Community news</strong>:", zh: "<strong>社区动态</strong>：" },
-    //     items: [
-    //       { en: "Example bullet item.", zh: "示例列表项。" },
-    //       { en: "Another example bullet item.", zh: "另一条示例列表项。" },
-    //     ],
-    //   },
-    // ],
 
     // 联系方式（自动带前置分隔线），可省略
     email: {
@@ -146,43 +113,6 @@ window.SITE_CONFIG = {
           { en: "Pulsar",                     zh: "脉冲星" },
         ],
       },
-      {
-        title: { en: "News", zh: "动态" },
-        items: [
-          {
-            en: "Will give an example talk somewhere on Oct 29, 2026. Welcome!",
-            zh: "将于 2026 年 10 月 29 日在某处做示例报告，欢迎参加！",
-          },
-          {
-            en: "Will teach an example course at a conference.",
-            zh: "将在某学术会议讲授示例课程。",
-          },
-          { en: "An old example news item.", zh: "一条更早的示例动态。" },
-        ],
-      },
-    ],
-  },
-
-  /* ---------- Teaching 教学（items 为空数组时整个栏目隐藏） ---------- */
-  teaching: {
-    title: { en: "Teaching", zh: "教学" },
-    items: [
-      {
-        image: "assets/img/thumb-1.svg",  // 也可以写 { src: "...", alt: "..." }
-        link:  "#",                       // 课程页面链接，可省略
-        title: {
-          en: "(CS 000) Advanced Topics in Example Systems, 2026",
-          zh: "（CS 000）示例系统前沿专题 · 2026",
-        },
-        desc: {
-          en: "Fall 2026 course. The math and code behind example systems, hands-on.",
-          zh: "2026 年秋季学期课程。动手实践示例系统背后的数学与代码。",
-        },
-        date: {
-          en: "Last updated on Sep 1, 2026",
-          zh: "最后更新于 2026 年 9 月 1 日",
-        },
-      },
     ],
   },
 
@@ -190,6 +120,24 @@ window.SITE_CONFIG = {
   research: {
     title: { en: "Research", zh: "科研" },
     items: [
+      {
+        title: "A UWB Digital Backend System Based on OS-PFB Algorithm for QTT",
+        link: "https://doi.org/10.1088/1674-4527/aea0b4",
+        venue: "Research in Astronomy and Astrophysics, 2027",
+        authors: "Hai-Long Zhang, Ya-Zhou Zhang, Xin-Chen Ye, Shao-Cong Guo, Hao Yan, Jian-Ping Yuan, Na Wang, Qiao Meng, Jian Li, Jie Wang, Hong-Mei Tang, Xu Du, Wen-Na Cai, Ting Zhang, Yu-Yue Jiao",
+        links: [
+          { label: "DOI", href: "https://doi.org/10.1088/1674-4527/aea0b4" },
+          { cite: true },
+        ],
+        bibtex: `@article{zhang2027uwb,
+  title     = {A UWB Digital Backend System Based on OS-PFB Algorithm for QTT},
+  author    = {Zhang, Hai-Long and Zhang, Ya-Zhou and Ye, Xin-Chen and Guo, Shao-Cong and Yan, Hao and Yuan, Jian-Ping and Wang, Na and Meng, Qiao and Li, Jian and Wang, Jie and Tang, Hong-Mei and Du, Xu and Cai, Wen-Na and Zhang, Ting and Jiao, Yu-Yue},
+  journal   = {Research in Astronomy and Astrophysics},
+  year      = {2027},
+  month     = {03},
+  doi       = {10.1088/1674-4527/aea0b4}
+}`,
+      },
       {
         title: "INGAD: Asynchronous acknowledgment channel decoupling for high-throughput data archiving in radio astronomy",
         link: "https://doi.org/10.1016/j.ascom.2026.101192",
@@ -209,6 +157,42 @@ window.SITE_CONFIG = {
 }`,
       },
       {
+        title: "A heterogeneity-aware parallel method for radio astronomy data transfer",
+        link: "https://doi.org/10.1016/j.ascom.2026.101219",
+        venue: "Astronomy and Computing, 2027",
+        authors: "Jie Wang, Hai-long Zhang, Bo Wang, Shi Su, Xin-chen Ye, Ya-zhou Zhang, Hong-mei Tang, Ting Zhang, Wan-qiong Wang, Jia Li, Wen-na Cai, Yu-yue Jiao",
+        links: [
+          { label: "DOI", href: "https://doi.org/10.1016/j.ascom.2026.101219" },
+          { cite: true },
+        ],
+        bibtex: `@article{wang2027heterogeneity,
+  title     = {A heterogeneity-aware parallel method for radio astronomy data transfer},
+  author    = {Wang, Jie and Zhang, Hai-long and Wang, Bo and Su, Shi and Ye, Xin-chen and Zhang, Ya-zhou and Tang, Hong-mei and Zhang, Ting and Wang, Wan-qiong and Li, Jia and Cai, Wen-na and Jiao, Yu-yue},
+  journal   = {Astronomy and Computing},
+  year      = {2027},
+  month     = {01},
+  doi       = {10.1016/j.ascom.2026.101219}
+}`,
+      },
+      {
+        title: "A CAViT-UNet Hybrid Architecture Method for Radio Frequency Interference Segmentation",
+        link: "https://doi.org/10.1088/1674-4527/aea1ef",
+        venue: "Research in Astronomy and Astrophysics, 2027",
+        authors: "Hongmei Tang, Hailong Zhang, Yuyue Jiao, Yazhou Zhang, Jie Wang, Xinchen Ye, Jia Li, Wanqiong Wang, Ting Zhang, Xu Du, Wenna Cai",
+        links: [
+          { label: "DOI", href: "https://doi.org/10.1088/1674-4527/aea1ef" },
+          { cite: true },
+        ],
+        bibtex: `@article{tang2027cavit,
+  title     = {A CAViT-UNet Hybrid Architecture Method for Radio Frequency Interference Segmentation},
+  author    = {Tang, Hongmei and Zhang, Hailong and Jiao, Yuyue and Zhang, Yazhou and Wang, Jie and Ye, Xinchen and Li, Jia and Wang, Wanqiong and Zhang, Ting and Du, Xu and Cai, Wenna},
+  journal   = {Research in Astronomy and Astrophysics},
+  year      = {2027},
+  month     = {01},
+  doi       = {10.1088/1674-4527/aea1ef}
+}`,
+      },
+      {
         title: "An Oversampled Polyphase Filter Bank Channelization Algorithm for Molecular Spectral Line Data",
         link: "https://doi.org/10.1088/1674-4527/ae6a78",
         venue: "Research in Astronomy and Astrophysics, 2026",
@@ -224,42 +208,6 @@ window.SITE_CONFIG = {
   year      = {2026},
   month     = {11},
   doi       = {10.1088/1674-4527/ae6a78}
-}`,
-      },
-      {
-        title: "A CAViT-UNet Hybrid Architecture Method for Radio Frequency Interference Segmentation",
-        link: "https://doi.org/10.1088/1674-4527/aea1ef",
-        venue: "Research in Astronomy and Astrophysics, 2026",
-        authors: "Hongmei TANG, hailong zhang, Yuyue JIAO, Zhang Yazhou, Jie WANG, Xinchen YE, Jia LI, Wanqiong WANG, Ting ZHANG, Xu Du, Wen-na CAI",
-        links: [
-          { label: "DOI", href: "https://doi.org/10.1088/1674-4527/aea1ef" },
-          { cite: true },
-        ],
-        bibtex: `@article{tang2026a,
-  title     = {A CAViT-UNet Hybrid Architecture Method for Radio Frequency Interference Segmentation},
-  author    = {TANG, Hongmei and zhang, hailong and JIAO, Yuyue and Yazhou, Zhang and WANG, Jie and YE, Xinchen and LI, Jia and WANG, Wanqiong and ZHANG, Ting and Du, Xu and CAI, Wen-na},
-  journal   = {Research in Astronomy and Astrophysics},
-  year      = {2026},
-  month     = {09},
-  doi       = {10.1088/1674-4527/aea1ef}
-}`,
-      },
-      {
-        title: "An UWB digital backend system based on OS-PFB algorithm for QTT",
-        link: "https://doi.org/10.1088/1674-4527/aea0b4",
-        venue: "Research in Astronomy and Astrophysics, 2026",
-        authors: "hailong zhang, Zhang Yazhou, Xinchen YE, Shaocong GUO, Hao Yan, Jianping Yuan, Na Wang, Qiao Meng, Jian Li, Jie WANG, Hongmei TANG, Xu Du, Wen-na CAI, Ting ZHANG, Yuyue JIAO",
-        links: [
-          { label: "DOI", href: "https://doi.org/10.1088/1674-4527/aea0b4" },
-          { cite: true },
-        ],
-        bibtex: `@article{zhang2026anb,
-  title     = {An UWB digital backend system based on OS-PFB algorithm for QTT},
-  author    = {zhang, hailong and Yazhou, Zhang and YE, Xinchen and GUO, Shaocong and Yan, Hao and Yuan, Jianping and Wang, Na and Meng, Qiao and Li, Jian and WANG, Jie and TANG, Hongmei and Du, Xu and CAI, Wen-na and ZHANG, Ting and JIAO, Yuyue},
-  journal   = {Research in Astronomy and Astrophysics},
-  year      = {2026},
-  month     = {08},
-  doi       = {10.1088/1674-4527/aea0b4}
 }`,
       },
       {
@@ -464,14 +412,14 @@ window.SITE_CONFIG = {
         title: "PSRDP: A parallel processing method for pulsar baseband data",
         link: "https://doi.org/10.1088/1674-4527/ad0e99",
         venue: "Research in Astronomy and Astrophysics, 2023",
-        authors: "Zhang Yazhou, hailong zhang, Jie WANG, Xinchen YE, ShuangQiang Wang, Xu Du, Han Wu, Ting ZHANG",
+        authors: "Ya-Zhou Zhang, Hai-Long Zhang, Jie Wang, Xin-Chen Ye, Shuang-Qiang Wang, Xu Du, Han Wu, Ting Zhang, Shao-Cong Guo, Meng Zhang",
         links: [
           { label: "DOI", href: "https://doi.org/10.1088/1674-4527/ad0e99" },
           { cite: true },
         ],
-        bibtex: `@article{yazhou2023psrdp,
+        bibtex: `@article{zhang2023psrdp,
   title     = {PSRDP: A parallel processing method for pulsar baseband data},
-  author    = {Yazhou, Zhang and zhang, hailong and WANG, Jie and YE, Xinchen and Wang, ShuangQiang and Du, Xu and Wu, Han and ZHANG, Ting},
+  author    = {Zhang, Ya-Zhou and Zhang, Hai-Long and Wang, Jie and Ye, Xin-Chen and Wang, Shuang-Qiang and Du, Xu and Wu, Han and Zhang, Ting and Guo, Shao-Cong and Zhang, Meng},
   journal   = {Research in Astronomy and Astrophysics},
   year      = {2023},
   month     = {11},
@@ -482,14 +430,14 @@ window.SITE_CONFIG = {
         title: "The RFI Fast Mitigation Algorithm Based on Block LMS Filter",
         link: "https://doi.org/10.1088/1674-4527/ad05e9",
         venue: "Research in Astronomy and Astrophysics, 2023",
-        authors: "Han Wu, hailong zhang, Zhang Yazhou, Jie WANG, Xu Du, Ting ZHANG, Xinchen YE",
+        authors: "Han Wu, Hai-Long Zhang, Ya-Zhou Zhang, Jie Wang, Xu Du, Ting Zhang, Xin-Chen Ye",
         links: [
           { label: "DOI", href: "https://doi.org/10.1088/1674-4527/ad05e9" },
           { cite: true },
         ],
         bibtex: `@article{wu2023the,
   title     = {The RFI Fast Mitigation Algorithm Based on Block LMS Filter},
-  author    = {Wu, Han and zhang, hailong and Yazhou, Zhang and WANG, Jie and Du, Xu and ZHANG, Ting and YE, Xinchen},
+  author    = {Wu, Han and Zhang, Hai-Long and Zhang, Ya-Zhou and Wang, Jie and Du, Xu and Zhang, Ting and Ye, Xin-Chen},
   journal   = {Research in Astronomy and Astrophysics},
   year      = {2023},
   month     = {10},
@@ -585,30 +533,6 @@ window.SITE_CONFIG = {
   month     = {04},
   doi       = {10.1016/j.ascom.2022.100578}
 }`,
-      },
-    ],
-  },
-
-  /* ---------- Talks 报告（结构同 research，date 为双语字段） ---------- */
-  talks: {
-    title: { en: "Talks", zh: "报告" },
-    items: [
-      {
-        title: {
-          en: "How to Build an Academic Homepage with One HTML File",
-          zh: "如何用一个 HTML 文件搭建学术主页",
-        },
-        link: "#",
-        image: "assets/img/thumb-2.svg",
-        abstract: {
-          en: "“An example talk about presenting your research online, step by step.”",
-          zh: "「一个关于如何在线展示科研成果的分步示例报告。」",
-        },
-        date: { en: "Oct 29, 2026", zh: "2026 年 10 月 29 日" },
-        links: [
-          { label: "Slides", href: "#" },
-          { label: "Video", href: "#" },
-        ],
       },
     ],
   },
